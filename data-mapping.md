@@ -1107,3 +1107,12 @@ t-template-A 와 같은 구현이다 (상세 스키마·카드 구조는 `t-temp
 
 카드 배경은 `about[i].images` 첫 장, 로고는 `hero.images[]` 중 `blockId === about[i].blockId`,
 로고가 없으면 `about[i].propertyName` 텍스트, `about[i].title` 은 입력했을 때만 보인다.
+
+## 원본이 고른 컷 표시 — `@` 원본 표시와 사본 (2026-12-01)
+
+크롤러는 원본이 손으로 고른 컷(히어로 · 사진 칸 · SPECIAL 카드 · 배너 등)을 **원본 사진 description 에 `@{mark}` / `@{mark}:{N}`** 로 단다. 한 사진에 여러 개가 공백으로 붙을 수 있다 (예: `@special_hero @special_gallery:0 @special_card:0`).
+그 사진은 일반 목록(슬라이더 · 폴백)에도 그대로 남는다. 사본을 덧붙이던 예전 방식은 백오피스 시설 · 객실 · 외경 사진에 같은 사진이 2~4번 보였다 (jejusky.kr).
+
+- 원본 목록에 없는 컷(다른 객실 사진 · 따로 고른 배너 등)은 예전처럼 description 이 `{mark}` / `{mark}:{N}` 하나뿐인 **사본**으로 온다 — 일반 목록에서 뺀다.
+- 예전 임포트분(사본)도 그대로 읽는다. 재임포트할 필요 없다.
+- 표시 하나가 한 칸이다. 원본이 두 칸에 같은 사진을 고르면 한 사진에 `@special_gallery:0 @special_gallery:1` 이 붙고 두 칸 모두 그 사진이 들어간다.
